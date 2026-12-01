@@ -32,13 +32,14 @@ module.exports = {
 	}
 }
 
+// hs.speech.announce() is silent for background apps like Hammerspoon, so VoiceOver users hear text through VoiceOver's AppleScript instead.
 function speak(text) {
-	if (hs.application.matchingName("VoiceOver")) {
+	if (hs.speech.isVoiceOverRunning) {
 		const escaped = text.replace(/\\/g, "\\\\").replace(/"/g, "\\\"")
 		hs.osascript.applescript(`tell application "VoiceOver" to output "${escaped}"`)
 		return
 	}
-	hs.task.runAsync("/usr/bin/say", [text])
+	hs.speech.speak(text)
 }
 
 function switchDevice(kind, step) {

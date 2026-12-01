@@ -1,6 +1,7 @@
 {
 	"name": "Audioswitch",
 	"author": "Quin Gillespie <trypsynth@gmail.com>",
-	"version": "2.0.0",
+	"version": "2.1.0",
+	"minimumHSVersion": "1.0.0-beta.5",
 	"description": "Changes input and output audio devices on the fly with global hotkeys."
 }
