@@ -2,13 +2,31 @@ const output = {
 	label: "output",
 	all: () => hs.audiodevice.allOutputDevices(),
 	current: () => hs.audiodevice.defaultOutputDevice(),
-	makeDefault: device => device.setDefaultOutputDevice()
+	makeDefault: device => device.setDefaultOutputDevice(),
+	volume: device => device.volume,
+	muted: device => device.muted
 }
 const input = {
 	label: "input",
 	all: () => hs.audiodevice.allInputDevices(),
 	current: () => hs.audiodevice.defaultInputDevice(),
-	makeDefault: device => device.setDefaultInputDevice()
+	makeDefault: device => device.setDefaultInputDevice(),
+	volume: device => device.inputVolume,
+	muted: device => device.inputMuted
+}
+const transportNames = {
+	"aggregate": "Aggregate",
+	"airplay": "AirPlay",
+	"avb": "AVB",
+	"bluetooth": "Bluetooth",
+	"bluetooth-le": "Bluetooth",
+	"display-port": "DisplayPort",
+	"firewire": "FireWire",
+	"hdmi": "HDMI",
+	"pci": "PCI",
+	"thunderbolt": "Thunderbolt",
+	"usb": "USB",
+	"virtual": "Virtual"
 }
 
 module.exports = {
@@ -58,8 +76,23 @@ function toggleInputMute() {
 	speak(device.inputMuted ? "Muted" : "Unmuted")
 }
 
+function currentDeviceReport(kind) {
+	const device = kind.current()
+	if (!device) return `No ${kind.label} device.`
+	const volume = kind.volume(device)
+	let res = `Current: ${device.name}`
+	if (volume !== null && volume !== undefined) res += `, volume ${Math.round(volume * 100)}%`
+	if (kind.muted(device)) res += ", muted"
+	return `${res}.`
+}
+
+function deviceName(device) {
+	const transport = transportNames[device.transportType]
+	return transport ? `${device.name} (${transport})` : device.name
+}
+
 function listDevices(kind) {
 	const devices = kind.all()
 	const noun = devices.length === 1 ? "device" : "devices"
-	speak(`${devices.length} ${kind.label} ${noun}: ${devices.map(device => device.name).join(", ")}`)
+	speak(`${currentDeviceReport(kind)} ${devices.length} ${kind.label} ${noun}: ${devices.map(deviceName).join(", ")}.`)
 }

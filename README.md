@@ -31,8 +31,8 @@ Reload your configuration for your new changes to take effect. Mac OS will warn 
 | Control+Command+Shift+[ | Cycle back an input device |
 | Control+Command+Shift+] | Cycle forward an input device |
 | Control+Shift+M | Toggle the muted state of your input device |
-| Control+Shift+L | List all available output devices |
-| Control+Command+Shift+L | List all available input devices |
+| Control+Shift+L | Speak the current output device with its volume, then list all output devices |
+| Control+Command+Shift+L | Speak the current input device with its volume, then list all input devices |
 
 ## Contributing
 
